@@ -1,0 +1,39 @@
+package com.vijay.www.service;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.vijay.www.repository.ApplicationRepository;
+import com.vijay.www.repository.JobRepository;
+
+
+@Service
+public class DashboardService {
+
+    @Autowired
+    private JobRepository jobRepository;
+
+    @Autowired
+    private ApplicationRepository applicationRepository;
+
+    public Map<String, Long> getDashboardSummary() {
+
+        Map<String, Long> summary = new LinkedHashMap<>();
+
+        summary.put("totalJobs", jobRepository.count());
+
+        summary.put("totalApplications",
+                applicationRepository.count());
+
+        summary.put("shortlistedApplications",
+                applicationRepository.countByStatusIgnoreCase("SHORTLISTED"));
+
+        summary.put("rejectedApplications",
+                applicationRepository.countByStatusIgnoreCase("REJECTED"));
+
+        return summary;
+    }
+}

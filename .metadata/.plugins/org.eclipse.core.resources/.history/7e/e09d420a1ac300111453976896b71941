@@ -1,0 +1,18 @@
+package com.vijay.www.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.vijay.www.entity.Application;
+import com.vijay.www.repository.ApplicationRepository;
+
+@Service
+public class ApplicationService {
+
+	@Autowired
+	private ApplicationRepository applicationRepository;
+	
+	public Application saveApplication(Application application) {
+		return applicationRepository.save(application);
+	}
+}

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename compilation unit &apos;com.vijay.www.controller.Controller.java&apos; to &apos;WebController.java&apos;&#x0D;&#x0A;- Original project: &apos;thymeleaf3&apos;&#x0D;&#x0A;- Original element: &apos;com.vijay.www.controller.Controller.java&apos;&#x0D;&#x0A;- Renamed element: &apos;com.vijay.www.controller.WebController.java&apos;" description="Rename compilation unit &apos;Controller.java&apos;" flags="2" id="org.eclipse.jdt.ui.rename.compilationunit" input="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.vijay.www.controller{Controller.java" name="WebController.java" references="false" stamp="1788889754736" version="1.0"/>
+</session>

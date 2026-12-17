@@ -1,0 +1,32 @@
+package com.vijay.www.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.vijay.www.entity.Application;
+import com.vijay.www.entity.ApplicationRequest;
+import com.vijay.www.entity.Job;
+import com.vijay.www.exception.JobNotFoundException;
+import com.vijay.www.repository.ApplicationRepository;
+import com.vijay.www.repository.JobRepository;
+
+@Service
+public class ApplicationService {
+
+	@Autowired
+	private ApplicationRepository applicationRepository;
+	
+	@Autowired
+	private JobRepository jobRepository;
+	
+	public Application saveApplication(ApplicationRequest request) {
+		Job job = jobRepository.findById(request.getJobId())
+				.orElseThrow(()->new JobNotFoundException("job not found with id : "+request.getJobId()));
+		Application application = new Application();
+		application.setApplicantName(request.getApplicantName());
+		application.setEmail(request.getEmail());
+		application.setResume(request.getResume());
+		application.setJob(job);
+		return applicationRepository.save(application);
+	}
+}

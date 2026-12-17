@@ -1,0 +1,5 @@
+package com.vijay.www.entity;
+
+public class Job {
+
+}

@@ -1,0 +1,28 @@
+package com.vijay.www.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.vijay.www.entity.Application;
+import com.vijay.www.entity.ApplicationRequest;
+import com.vijay.www.service.ApplicationService;
+
+@RestController
+public class ApplicationController {
+   @Autowired
+   private ApplicationService applicationService;
+   
+   @PostMapping("/applications")
+   public Application saveApplication(@RequestBody ApplicationRequest request) {
+	   return applicationService.saveApplication(request);
+   }
+   @GetMapping("/applications")
+   public List<Applications> getAllApplications(){
+	   return applicationService.getAllApplications();
+   }
+}

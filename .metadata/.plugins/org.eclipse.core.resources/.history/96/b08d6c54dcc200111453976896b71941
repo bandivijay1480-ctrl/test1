@@ -1,0 +1,22 @@
+package com.vijay.www.controller;
+
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.vijay.www.entity.Job;
+import com.vijay.www.service.JobService;
+
+@RestController
+public class JobController {
+
+	private JobService jobService;
+	public JobController(JobService jobService) {
+		this.jobService = jobService;
+	}
+	@PostMapping("/jobs")
+	public Job saveJob(@RequestBody Job job) {
+		return jobService.saveJob(job);
+	}
+	
+}

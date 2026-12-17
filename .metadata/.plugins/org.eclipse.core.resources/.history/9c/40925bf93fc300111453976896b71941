@@ -1,0 +1,5 @@
+package com.vijay.www.exception;
+
+public class DuplicateApplicationException {
+
+}

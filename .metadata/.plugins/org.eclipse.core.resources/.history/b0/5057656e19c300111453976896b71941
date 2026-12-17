@@ -1,0 +1,10 @@
+package com.vijay.www.entity;
+
+public class ApplicationRequest {
+	
+	private String applicantName;
+	private String email;
+	private String resume;
+	private int jobId;
+
+}
